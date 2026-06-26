@@ -1,0 +1,62 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #f4f4f9; color: #333; }
+.container { display: flex; min-height: 100vh; }
+
+/* Cột Trái (Sidebar) */
+.sidebar { width: 300px; background: #2c3e50; color: white; padding: 40px 30px; position: fixed; height: 100vh; overflow-y: auto; }
+.avatar-container { text-align: center; position: relative; }
+.avatar-container img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid #1abc9c; margin-bottom: 10px; background: white; }
+.sidebar h1 { font-size: 24px; margin-bottom: 10px; }
+.sidebar h3 { font-size: 15px; color: #1abc9c; margin-bottom: 20px; font-weight: normal; }
+.sidebar p { font-size: 14px; line-height: 1.6; color: #bdc3c7; }
+.education-info h4 { color: #1abc9c; margin-bottom: 10px; }
+.education-info p { white-space: pre-line; }
+.contact-info { margin-top: 30px; padding-top: 20px; border-top: 1px solid #34495e; }
+
+/* Cột Phải (Nội dung) */
+.main-content { margin-left: 300px; padding: 50px; flex: 1; }
+
+.tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 2px solid #e0e0e0; margin-bottom: 30px; padding-bottom: 10px; }
+#tabs-container { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+
+.tab-btn { padding: 10px 10px 10px 20px; border: none; background: none; font-size: 16px; cursor: pointer; font-weight: 600; color: #95a5a6; transition: 0.3s; outline: none; }
+.tab-btn:hover { color: #2c3e50; }
+.tab-btn.active { color: #2c3e50; border-bottom: 3px solid #1abc9c; margin-bottom: -12px; }
+.tab-name-text { display: inline-block; min-width: 50px; outline: none;}
+
+/* Cấu trúc Section & Content */
+.section-block { margin-bottom: 40px; }
+.section-header { display: flex; align-items: center; margin-bottom: 20px; gap: 10px; border-bottom: 2px solid #bdc3c7; padding-bottom: 5px; width: max-content;}
+.section-title { font-size: 22px; color: #2c3e50; outline: none;}
+.content-item { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 15px; border-left: 4px solid #1abc9c; position: relative;}
+.content-item h4 { font-size: 18px; color: #2c3e50; margin-bottom: 5px; padding-right: 30px; outline: none;}
+.content-item .subtitle { font-size: 13px; color: #7f8c8d; margin-bottom: 15px; font-style: italic; outline: none;}
+.content-item p { outline: none; }
+
+/* Modal & Nút Admin */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal.hidden { display: none; }
+.modal-content { background: white; padding: 30px; border-radius: 8px; text-align: center; width: 350px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.modal-content input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 4px; }
+.modal-content button { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin: 0 5px; }
+
+#login-btn { background: #1abc9c; color: white; }
+#close-modal-btn { background: #e74c3c; color: white; }
+
+/* Nút chức năng Admin */
+.admin-control { display: none; }
+.btn-primary { background: #1abc9c; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.btn-warning { background: #f1c40f; color: #333; border: none; padding: 5px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 12px; }
+.btn-danger { background: #e74c3c; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+
+/* Nút xóa mini (dấu X) */
+.admin-action-btn { cursor: pointer; font-size: 14px; opacity: 0.5; transition: 0.2s; user-select: none; }
+.admin-action-btn:hover { opacity: 1; transform: scale(1.2); }
+.delete-content-btn { position: absolute; top: 15px; right: 15px; }
+
+/* Nút Thêm nội dung đứt nét */
+.add-content-btn { width: 100%; display: block; background: transparent; border: 2px dashed #bdc3c7; color: #95a5a6; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+.add-content-btn:hover { border-color: #1abc9c; color: #1abc9c; background-color: rgba(26, 188, 156, 0.05); }
+
+/* Chỉnh viền outline nhẹ nhàng khi focus vào contenteditable */
+.editable-item[contenteditable="true"]:focus { outline: 1px dashed #1abc9c; background: rgba(26,188,156,0.05); }
